@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#203e52"/>
+      <stop offset="1" stop-color="#07131e"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#5aa8c2" stop-opacity=".35"/>
+      <stop offset=".65" stop-color="#a9f3ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="244" height="244" rx="55" fill="url(#glass)" stroke="#56859d" stroke-width="4"/>
+  <path d="M44 168 A84 84 0 0 1 212 168" fill="none" stroke="#82d8ed" stroke-opacity=".22" stroke-width="21" stroke-linecap="round"/>
+  <path d="M44 168 A84 84 0 0 1 212 168" fill="none" stroke="url(#light)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M48 211 Q105 160 171 115" fill="none" stroke="#4dabc9" stroke-opacity=".35" stroke-width="18" stroke-linecap="round"/>
+  <path d="M51 205 Q115 154 178 107" fill="none" stroke="url(#light)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M78 208 Q132 168 164 145" fill="none" stroke="#70d7ee" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M184 75 L193 96 L214 105 L193 114 L184 135 L175 114 L154 105 L175 96 Z" fill="#ecfcff"/>
+  <circle cx="184" cy="105" r="4" fill="#91eaff"/>
+</svg>

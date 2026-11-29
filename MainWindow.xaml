@@ -1,0 +1,37 @@
+<Window x:Class="NetAtlas.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="See Ya" Icon="see-ya.ico" Width="324" Height="446" MinWidth="300" MinHeight="390" WindowStyle="None" AllowsTransparency="True" Background="Transparent" Topmost="True" ShowInTaskbar="True" FontFamily="Segoe UI, Microsoft YaHei UI">
+ <Border Background="{StaticResource Glass}" BorderBrush="#887FBBD0" BorderThickness="1" CornerRadius="12" Margin="7" Padding="12" Effect="{DynamicResource CardShadow}" MouseLeftButtonDown="DragSurface">
+  <DockPanel LastChildFill="True">
+   <Grid DockPanel.Dock="Top" Height="34" MouseLeftButtonDown="DragTitle">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Image Source="see-ya.ico" Width="22" Height="22" Margin="0,0,7,0"/><TextBlock Text="See Ya" Foreground="{StaticResource Ink}" FontFamily="Segoe UI" FontSize="18" FontWeight="SemiBold"/></StackPanel>
+    <Button Grid.Column="1" Content="刷新" Click="Refresh_Click" Style="{StaticResource HeaderButton}"/>
+    <Button Grid.Column="2" Content="设置" Click="Settings_Click" Style="{StaticResource HeaderButton}"/>
+    <Button Grid.Column="3" Content="收起" Click="Hide_Click" Style="{StaticResource HeaderButton}"/>
+   </Grid>
+   <Border DockPanel.Dock="Top" Height="1" Background="{StaticResource Rule}" Margin="0,0,0,2"/>
+   <TextBlock x:Name="FooterText" DockPanel.Dock="Bottom" Foreground="{StaticResource QuietInk}" FontSize="10" Text="准备探测…" Margin="2,5,0,0"/>
+   <TabControl Background="Transparent" BorderThickness="0" SelectionChanged="Tabs_SelectionChanged">
+    <TabItem Header="地址">
+     <ScrollViewer x:Name="AddressesScroll" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="1,7,1,5">
+      <TextBlock Text="公网出口" Style="{StaticResource SectionTitle}"/>
+      <ItemsControl x:Name="ProfilesList" Margin="0,5,0,10"/>
+      <TextBlock Text="本机接口" Style="{StaticResource SectionTitle}"/>
+      <ItemsControl x:Name="AdaptersList" Margin="0,5,0,10"/>
+      <TextBlock Text="系统位置" Style="{StaticResource SectionTitle}"/>
+      <TextBlock x:Name="LocationText" Text="等待 Windows 定位…" TextWrapping="Wrap" Foreground="{StaticResource Ink}" FontSize="11" Margin="0,5,0,8"/>
+      <TextBlock Text="DNS 配置来自系统；实际解析器可手动探测。直连仍可能经过 VPN。" TextWrapping="Wrap" Foreground="{StaticResource QuietInk}" FontSize="10"/>
+     </StackPanel></ScrollViewer>
+    </TabItem>
+    <TabItem Header="昼夜">
+     <ScrollViewer x:Name="WorldScroll" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="1,7,1,5">
+      <TextBlock Text="此刻的昼夜" Style="{StaticResource SectionTitle}"/>
+      <Image x:Name="WorldImage" Height="148" Stretch="Uniform" Margin="0,6,0,7" MouseLeftButtonUp="MapClick"/>
+      <TextBlock x:Name="SelectedCityText" Foreground="{StaticResource Ink}" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,8"/>
+      <TextBlock Text="主要时区城市" Style="{StaticResource SectionTitle}"/>
+      <ItemsControl x:Name="CitiesList" Margin="0,5,0,0"/>
+     </StackPanel></ScrollViewer>
+    </TabItem>
+   </TabControl>
+  </DockPanel>
+ </Border>
+</Window>

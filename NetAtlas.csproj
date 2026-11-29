@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>SeeYa</AssemblyName>
+    <Product>See Ya</Product>
+    <ApplicationIcon>see-ya.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="see-ya.ico" />
+    <Content Include="land.geojson" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="cities.geojson" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="flags\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="flags\LICENSE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
