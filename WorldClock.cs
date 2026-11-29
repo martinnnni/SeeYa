@@ -14,13 +14,20 @@ public static class WorldClock
 {
     public static readonly City[] Cities =
     [
-        new("檀香山",21.31,-157.86,"Hawaiian Standard Time"), new("洛杉矶",34.05,-118.24,"Pacific Standard Time"),
-        new("丹佛",39.74,-104.99,"Mountain Standard Time"), new("芝加哥",41.88,-87.63,"Central Standard Time"),
-        new("纽约",40.71,-74.01,"Eastern Standard Time"), new("圣保罗",-23.55,-46.63,"E. South America Standard Time"),
+        new("檀香山",21.31,-157.86,"Hawaiian Standard Time"), new("安克雷奇",61.214,-149.887,"Alaskan Standard Time"),
+        new("温哥华",49.275,-123.124,"Pacific Standard Time"), new("洛杉矶",34.05,-118.24,"Pacific Standard Time"),
+        new("丹佛",39.74,-104.99,"Mountain Standard Time"), new("墨西哥城",19.444,-99.133,"Central Standard Time (Mexico)"),
+        new("芝加哥",41.88,-87.63,"Central Standard Time"), new("利马",-12.046,-77.052,"SA Pacific Standard Time"),
+        new("纽约",40.71,-74.01,"Eastern Standard Time"), new("布宜诺斯艾利斯",-34.611,-58.433,"Argentina Standard Time"),
+        new("圣保罗",-23.55,-46.63,"E. South America Standard Time"), new("雷克雅未克",64.147,-21.943,"Greenwich Standard Time"),
         new("伦敦",51.51,-0.13,"GMT Standard Time"), new("巴黎",48.86,2.35,"Romance Standard Time"),
+        new("柏林",52.524,13.400,"W. Europe Standard Time"), new("约翰内斯堡",-26.168,28.028,"South Africa Standard Time"),
+        new("开罗",30.052,31.248,"Egypt Standard Time"), new("内罗毕",-1.281,36.815,"E. Africa Standard Time"),
         new("莫斯科",55.75,37.62,"Russian Standard Time"), new("迪拜",25.20,55.27,"Arabian Standard Time"),
-        new("孟买",19.08,72.88,"India Standard Time"), new("曼谷",13.76,100.50,"SE Asia Standard Time"),
-        new("北京",39.90,116.40,"China Standard Time"), new("东京",35.68,139.69,"Tokyo Standard Time"),
+        new("卡拉奇",24.872,66.988,"Pakistan Standard Time"), new("孟买",19.08,72.88,"India Standard Time"),
+        new("曼谷",13.76,100.50,"SE Asia Standard Time"), new("新加坡",1.295,103.854,"Singapore Standard Time"),
+        new("北京",39.90,116.40,"China Standard Time"), new("首尔",37.568,126.998,"Korea Standard Time"),
+        new("东京",35.68,139.69,"Tokyo Standard Time"), new("墨尔本",-37.818,144.973,"AUS Eastern Standard Time"),
         new("悉尼",-33.87,151.21,"AUS Eastern Standard Time"), new("奥克兰",-36.85,174.76,"New Zealand Standard Time")
     ];
     public static DateTime LocalTime(City city, DateTime utc) => TimeZoneInfo.ConvertTimeFromUtc(utc, TimeZoneInfo.FindSystemTimeZoneById(city.Zone));

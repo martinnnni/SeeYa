@@ -32,7 +32,7 @@ public partial class MainWindow : Window
     bool refreshing;
     string proxySignature = "";
     int tick;
-    City selected = WorldClock.Cities[12];
+    City selected = WorldClock.Cities.First(c => c.Name == "北京");
     Geolocator? locator;
 
     public MainWindow()
