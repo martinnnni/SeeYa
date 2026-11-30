@@ -11,13 +11,9 @@ namespace NetAtlas;
 public partial class App : Application
 {
     System.Threading.Mutex? instanceMutex;
+    System.Threading.EventWaitHandle? activationEvent;
+    System.Threading.RegisteredWaitHandle? activationWait;
     bool ownsMutex;
-    [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
-    static extern System.IntPtr FindWindow(string? className, string windowName);
-    [System.Runtime.InteropServices.DllImport("user32.dll")]
-    static extern bool ShowWindow(System.IntPtr window, int command);
-    [System.Runtime.InteropServices.DllImport("user32.dll")]
-    static extern bool SetForegroundWindow(System.IntPtr window);
     public static void Log(string message)
     {
         try
@@ -31,20 +27,32 @@ public partial class App : Application
     protected override void OnStartup(System.Windows.StartupEventArgs e)
     {
         instanceMutex = new System.Threading.Mutex(true, "Local\\NetAtlas.DesktopWidget", out var created);
+        activationEvent = new System.Threading.EventWaitHandle(false, System.Threading.EventResetMode.AutoReset, "Local\\SeeYa.ShowWidget");
         ownsMutex = created;
         if (!created)
         {
-            var existing = FindWindow(null, "See Ya");
-            if (existing != System.IntPtr.Zero) { ShowWindow(existing, 9); SetForegroundWindow(existing); }
+            Log("Existing instance found; requesting activation");
+            activationEvent.Set();
             Shutdown();
             return;
         }
         Log("Startup");
+        activationWait = System.Threading.ThreadPool.RegisterWaitForSingleObject(activationEvent, (_, _) =>
+            Dispatcher.BeginInvoke(new System.Action(() =>
+            {
+                if (MainWindow is NetAtlas.MainWindow window)
+                {
+                    Log("Activation received");
+                    window.ShowWidget();
+                }
+            })), null, -1, false);
         DispatcherUnhandledException += (_, args) => Log("Unhandled: " + args.Exception);
         base.OnStartup(e);
     }
     protected override void OnExit(System.Windows.ExitEventArgs e)
     {
+        activationWait?.Unregister(null);
+        activationEvent?.Dispose();
         if (ownsMutex) instanceMutex?.ReleaseMutex();
         instanceMutex?.Dispose();
         base.OnExit(e);

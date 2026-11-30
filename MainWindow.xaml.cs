@@ -66,7 +66,7 @@ public partial class MainWindow : Window
         Closed += (_, _) => { fastTimer.Stop(); networkTimer.Stop(); NetworkChange.NetworkAddressChanged -= OnNetworkChanged; probe.Dispose(); tray.Dispose(); };
     }
     void OnNetworkChanged(object? sender, EventArgs e) => Dispatcher.InvokeAsync(async () => { foreach (var key in ProfileKeys()) probe.Reset(key.Key); await RefreshAll(); });
-    void ShowWidget() { Show(); WindowState = WindowState.Normal; Activate(); }
+    internal void ShowWidget() { Show(); WindowState = WindowState.Normal; Activate(); }
     void ApplyAutoStart()
     {
         using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true);
